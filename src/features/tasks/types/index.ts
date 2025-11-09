@@ -1,16 +1,7 @@
 import type { z } from "zod";
 
-import type { createTaskSchema } from "~/features/tasks/models/create-task-model";
+import type { taskModel } from "~/features/tasks/models/task-model";
 
-export interface ITask {
-  id: string;
-  title: string;
-  categories: ITaskCategory[];
-}
+export type Task = z.infer<typeof taskModel>;
 
-export interface ITaskCategory {
-  id: string;
-  title: string;
-}
-
-export type TCreateTaskPayload = z.infer<typeof createTaskSchema>;
+export type ITaskTag = string;

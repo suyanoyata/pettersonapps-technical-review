@@ -12,10 +12,8 @@ import { useState } from "react";
 import type { UseFormReturn } from "react-hook-form";
 
 import { Text, View } from "react-native";
-
-import type { TCreateTaskPayload } from "~/features/tasks/types";
-
-const _recentTags = ["Important", "House"];
+import type { TCreateTaskPayload } from "~/features/task-create/types";
+import { useRecentTags } from "~/features/tasks/hooks/use-recent-tags";
 
 const RecentTagsComponent = ({
   recentTags,
@@ -36,6 +34,7 @@ const RecentTagsComponent = ({
       <View className="flex-row gap-1">
         {recentTags.map((tag) => (
           <Chip
+            layout={null}
             key={tag}
             variant="soft"
             onPress={() => {
@@ -56,7 +55,7 @@ export const CreateTagsDialogContent = ({
 }: {
   formContext: UseFormReturn<TCreateTaskPayload>;
 }) => {
-  // for some reason context is not going through this component
+  // because dialog content is outside of form context we have to pass it as a prop
   const { setValue, getValues, watch } = formContext;
 
   const [tag, setTag] = useState("");
@@ -68,7 +67,11 @@ export const CreateTagsDialogContent = ({
 
   const tags = watch("tags");
 
-  const recentTags = _recentTags.filter((val) => !tags.includes(val));
+  const _recentTags = useRecentTags();
+
+  const recentTags = _recentTags
+    .slice(0, 3)
+    .filter((val) => !tags.includes(val));
 
   const addTag = (val: string) => {
     setValue("tags", [val, ...getValues("tags")]);
@@ -86,7 +89,7 @@ export const CreateTagsDialogContent = ({
         <TextField.Input
           value={tag}
           onChangeText={setTag}
-          placeholder="Example: Important"
+          placeholder="Example: Important, Home"
           colors={{
             blurBackground: themeColorSurfaceSecondary,
             focusBackground: themeColorSurfaceSecondary
@@ -94,11 +97,18 @@ export const CreateTagsDialogContent = ({
           selectionColor={themeColorMuted}
         />
         <TextField.ErrorMessage>
-          You&apos;ve already added this tag
+          You&apos;ve already added this tag.
         </TextField.ErrorMessage>
       </TextField>
       <Dialog.Close asChild>
-        <Button isDisabled={customTextValueIsTaken} onPress={() => addTag(tag)}>
+        <Button
+          skipLayoutAnimation
+          isDisabled={customTextValueIsTaken || !tag}
+          onPress={() => {
+            setTag("");
+            addTag(tag);
+          }}
+        >
           Add
         </Button>
       </Dialog.Close>

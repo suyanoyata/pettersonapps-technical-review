@@ -6,12 +6,16 @@ import { useFormContext } from "react-hook-form";
 
 import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 
-import { CreateTagsDialogContent } from "~/features/tasks/components/create-task-tags/create-tags-dialog-content";
+import { CreateTagsDialogContent } from "~/features/task-create/components/create-task-tags/create-tags-dialog-content";
 
-import type { TCreateTaskPayload } from "~/features/tasks/types";
+import type { TCreateTaskPayload } from "~/features/task-create/types";
+
+import { useRecentTags } from "~/features/tasks/hooks/use-recent-tags";
 
 export const CreateTagsDialogTrigger = () => {
   const form = useFormContext<TCreateTaskPayload>();
+
+  useRecentTags();
 
   return (
     <Dialog>

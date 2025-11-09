@@ -1,6 +1,6 @@
 import { Tabs } from "expo-router";
 import { useThemeColor } from "heroui-native";
-import { Home } from "lucide-react-native";
+import { ClipboardList } from "lucide-react-native";
 
 export default function TabsView() {
   const focusColor = useThemeColor("accent");
@@ -19,7 +19,7 @@ export default function TabsView() {
         name="index"
         options={{
           title: "My Tasks",
-          tabBarIcon: ({ color }) => <Home color={color} />
+          tabBarIcon: ({ color }) => <ClipboardList color={color} />
         }}
       />
     </Tabs>

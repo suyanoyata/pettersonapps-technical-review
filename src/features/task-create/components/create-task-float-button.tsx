@@ -10,7 +10,7 @@ export const CreateTaskFloatingButton = () => {
   return (
     <Button
       onPress={() => router.push("/create-task-view")}
-      className="absolute z-20 bottom-4 right-0 rounded-full size-12"
+      className="absolute z-20 bottom-4 right-4 rounded-full size-12"
     >
       <Plus className="text-white" />
     </Button>

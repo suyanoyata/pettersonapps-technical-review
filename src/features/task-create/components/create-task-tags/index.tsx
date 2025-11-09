@@ -6,9 +6,9 @@ import { useFormContext, useWatch } from "react-hook-form";
 import { Text, View } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 
-import { CreateTagsDialogTrigger } from "~/features/tasks/components/create-task-tags/create-tags-dialog-trigger";
+import { CreateTagsDialogTrigger } from "~/features/task-create/components/create-task-tags/create-tags-dialog-trigger";
 
-import type { TCreateTaskPayload } from "~/features/tasks/types";
+import type { TCreateTaskPayload } from "~/features/task-create/types";
 
 export const CreateTaskTagsMenu = () => {
   const { setValue } = useFormContext<TCreateTaskPayload>();

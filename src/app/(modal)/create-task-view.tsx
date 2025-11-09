@@ -1,3 +1,3 @@
-import { CreateTaskView } from "~/features/tasks/ui/create-task-view";
+import { CreateTaskView } from "~/features/task-create/ui/create-task-view";
 
 export default CreateTaskView;
