@@ -1,7 +1,7 @@
 import { View } from "react-native";
 
 import { CreateTaskFloatingButton } from "~/features/task-create/components/create-task-float-button";
-import { TaskFilteringWidget } from "~/features/task-filtering/widgets/task-filtering-widget";
+import { TaskFilteringWidget } from "~/features/task-filters/widgets/task-filters-widget";
 import { TaskListView } from "~/features/tasks/ui/tasks-list-view";
 
 export default function Tasks() {
