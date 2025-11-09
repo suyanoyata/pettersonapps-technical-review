@@ -15,12 +15,7 @@ export const TaskDetailsStatusButton = () => {
 
   const isTaskCompleted = data?.status === "Completed";
 
-  const {
-    mutate,
-    isError,
-    error,
-    data: res
-  } = useChangeTaskStatus({
+  const { mutate } = useChangeTaskStatus({
     onSuccess: (_data, _vars, _res, ctx) => {
       ctx.client.invalidateQueries({
         queryKey: queries.tasks.list().queryKey
@@ -29,8 +24,6 @@ export const TaskDetailsStatusButton = () => {
       router.back();
     }
   });
-
-  console.log(isError, error, res);
 
   if (!data) return null;
 
