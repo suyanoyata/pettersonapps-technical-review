@@ -4,11 +4,10 @@ import { Pencil, Trash2 } from "lucide-react-native";
 
 import React from "react";
 
-import { queries } from "~/features/_shared/api";
 import { DropdownMenuItem } from "~/features/_shared/components/dropdown-menu";
 import { ICON_SIZE } from "~/features/_shared/constants";
-import { useDeleteTask } from "~/features/tasks/api/mutations/use-delete-task";
 
+import { useDeleteTask } from "~/features/tasks/api/mutations/use-delete-task";
 import { useTaskStore } from "~/features/tasks/lib/use-task-store";
 
 export const TaskDetailsMenuContent = () => {
@@ -21,12 +20,8 @@ export const TaskDetailsMenuContent = () => {
 
   const { mutate } = useDeleteTask({
     onSuccess: (_data, _vars, _onMutate, ctx) => {
-      ctx.client.removeQueries({
-        queryKey: queries.tasks.get(currentTaskId).queryKey
-      });
-
-      ctx.client.refetchQueries({
-        queryKey: queries.tasks.list().queryKey
+      ctx.client.invalidateQueries({
+        queryKey: ["tasks"]
       });
 
       router.back();

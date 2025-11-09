@@ -4,7 +4,7 @@ import type { TaskFilters } from "~/features/tasks/types/task-filters";
 
 export const taskQueries = createQueryKeys("tasks", {
   list: (filters?: TaskFilters) => ({
-    queryKey: ["tasks", filters],
+    queryKey: [filters],
     queryFn: async () => {
       return await tasksService.list(filters);
     }

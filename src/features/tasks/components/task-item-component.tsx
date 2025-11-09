@@ -40,9 +40,11 @@ export const TaskItemComponent = ({ task }: ITaskItemComponentProps) => {
         )}
       >
         <View>
-          <Text className="text-foreground/50 text-xs">
-            {moment(task.untilDate).fromNow()}
-          </Text>
+          {task.untilDate && (
+            <Text className="text-foreground/50 text-xs">
+              {moment(task.untilDate).fromNow()}
+            </Text>
+          )}
           <Card.Title
             className={twMerge(
               "text-base",

@@ -14,4 +14,5 @@ export const taskModel = z.object({
   untilDate: z
     .instanceof(Timestamp)
     .transform((timestamp) => timestamp.toDate())
+    .nullable()
 });

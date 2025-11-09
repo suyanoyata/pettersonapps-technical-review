@@ -29,7 +29,7 @@ class TasksService {
     return await addDoc(collection(firestore, "tasks"), {
       ...data,
       status: "Uncompleted",
-      untilDate: Timestamp.fromDate(data.untilDate)
+      untilDate: data.untilDate && Timestamp.fromDate(data.untilDate)
     });
   }
   public async list(filters?: TaskFilters) {

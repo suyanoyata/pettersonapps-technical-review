@@ -5,16 +5,21 @@ import {
   DefaultTheme,
   ThemeProvider
 } from "@react-navigation/native";
+
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+
 import { Stack } from "expo-router";
+
 import { HeroUINativeProvider, useThemeColor } from "heroui-native";
 import { useColorScheme } from "react-native";
+
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 import {
   configureReanimatedLogger,
   ReanimatedLogLevel
 } from "react-native-reanimated";
+
 import { TaskDetailsMenu } from "~/features/tasks/components/task-details/task-details-menu";
 
 configureReanimatedLogger({
@@ -24,6 +29,7 @@ configureReanimatedLogger({
 const client = new QueryClient({
   defaultOptions: {
     queries: {
+      staleTime: 1000 * 60 * 5,
       retry: false
     }
   }

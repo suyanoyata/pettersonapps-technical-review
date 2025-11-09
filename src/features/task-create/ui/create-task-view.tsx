@@ -14,7 +14,6 @@ import { CreateTaskSelectDate } from "~/features/task-create/components/create-t
 import { CreateTaskTagsMenu } from "~/features/task-create/components/create-task-tags";
 
 import { createTaskSchema } from "~/features/task-create/models/create-task-model";
-
 import type { TCreateTaskPayload } from "~/features/task-create/types";
 
 import { tasksService } from "~/features/tasks/services/tasks-service";
@@ -37,7 +36,7 @@ export const CreateTaskView = () => {
     mutationKey: ["task", "create"],
     mutationFn: async (data: TCreateTaskPayload) => tasksService.create(data),
     onSuccess: (_data, _vars, _onResult, ctx) => {
-      ctx.client.removeQueries({
+      ctx.client.invalidateQueries({
         queryKey: ["tasks"]
       });
 
