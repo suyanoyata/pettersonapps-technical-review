@@ -7,6 +7,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger
 } from "~/features/_shared/components/dropdown-menu";
+import { ICON_SIZE } from "~/features/_shared/constants";
 
 import { useRecentTags } from "~/features/tasks/hooks/use-recent-tags";
 import { useTaskStore } from "~/features/tasks/lib/use-task-store";
@@ -28,7 +29,7 @@ export const TaskTagsFilterComponent = () => {
           className="self-start dark:bg-surface-tertiary/50"
           variant="secondary"
         >
-          <ChevronDown color={accent} size={18} />
+          <ChevronDown color={accent} size={ICON_SIZE} />
           <Button.Label>
             {taskFilters.tags.length !== 0
               ? `${taskFilters.tags.length} tags`
@@ -41,7 +42,7 @@ export const TaskTagsFilterComponent = () => {
           <DropdownMenuItem
             icon={
               taskFilters.tags.includes(tag) && (
-                <Check size={18} color={foreground} />
+                <Check size={ICON_SIZE} color={foreground} />
               )
             }
             onPress={() => {

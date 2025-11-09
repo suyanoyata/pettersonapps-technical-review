@@ -6,6 +6,7 @@ import React from "react";
 
 import { queries } from "~/features/_shared/api";
 import { DropdownMenuItem } from "~/features/_shared/components/dropdown-menu";
+import { ICON_SIZE } from "~/features/_shared/constants";
 import { useDeleteTask } from "~/features/tasks/api/mutations/use-delete-task";
 
 import { useTaskStore } from "~/features/tasks/lib/use-task-store";
@@ -36,14 +37,14 @@ export const TaskDetailsMenuContent = () => {
     <React.Fragment>
       <DropdownMenuItem
         label="Edit details"
-        icon={<Pencil color={foreground} size={18} />}
+        icon={<Pencil color={foreground} size={ICON_SIZE} />}
       />
       <DropdownMenuItem
         onPress={() => {
           mutate(currentTaskId);
           onOpenChange(false);
         }}
-        icon={<Trash2 color={destructive} size={18} />}
+        icon={<Trash2 color={destructive} size={ICON_SIZE} />}
         label="Delete"
         titleClassName="text-danger-soft-foreground"
       />

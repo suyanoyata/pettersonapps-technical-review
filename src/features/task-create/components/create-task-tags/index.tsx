@@ -5,6 +5,7 @@ import { useFormContext, useWatch } from "react-hook-form";
 
 import { Text, View } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
+import { ICON_SIZE } from "~/features/_shared/constants";
 
 import { CreateTagsDialogTrigger } from "~/features/task-create/components/create-task-tags/create-tags-dialog-trigger";
 
@@ -36,7 +37,7 @@ export const CreateTaskTagsMenu = () => {
         {tags.map((tag) => (
           <Chip key={tag} variant="secondary" onPress={() => removeItem(tag)}>
             <Chip.Label>{tag}</Chip.Label>
-            <X color={chipTextColor} size={18} />
+            <X color={chipTextColor} size={ICON_SIZE} />
           </Chip>
         ))}
       </ScrollView>

@@ -6,6 +6,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger
 } from "~/features/_shared/components/dropdown-menu";
+import { ICON_SIZE } from "~/features/_shared/constants";
 
 import { availableStatusFilters } from "~/features/task-filters/constants/available-status-filters";
 import { useTaskStore } from "~/features/tasks/lib/use-task-store";
@@ -24,7 +25,7 @@ export const TaskStatusFilterComponent = () => {
           className="self-start dark:bg-surface-tertiary/50"
           variant="secondary"
         >
-          <ChevronDown color={accent} size={18} />
+          <ChevronDown color={accent} size={ICON_SIZE} />
           <Button.Label>{taskFilters.status ?? "Status"}</Button.Label>
         </Button>
       </DropdownMenuTrigger>
@@ -33,7 +34,7 @@ export const TaskStatusFilterComponent = () => {
           <DropdownMenuItem
             icon={
               status.value === taskFilters.status && (
-                <Check size={18} color={foreground} />
+                <Check size={ICON_SIZE} color={foreground} />
               )
             }
             onPress={() => {
