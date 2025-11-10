@@ -10,7 +10,7 @@ import { View } from "react-native";
 
 import { ICON_SIZE } from "~/features/_shared/constants";
 
-import type { TCreateTaskPayload } from "~/features/task-create/types";
+import type { TCreateTaskPayload } from "~/features/task-form-view/types";
 
 const CreateTaskSelectDateContent = ({
   formContext: { setValue, watch }

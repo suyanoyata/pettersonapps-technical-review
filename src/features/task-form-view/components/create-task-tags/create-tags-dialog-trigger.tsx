@@ -7,9 +7,9 @@ import { useFormContext } from "react-hook-form";
 import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 import { ICON_SIZE } from "~/features/_shared/constants";
 
-import { CreateTagsDialogContent } from "~/features/task-create/components/create-task-tags/create-tags-dialog-content";
+import { CreateTagsDialogContent } from "~/features/task-form-view/components/create-task-tags/create-tags-dialog-content";
 
-import type { TCreateTaskPayload } from "~/features/task-create/types";
+import type { TCreateTaskPayload } from "~/features/task-form-view/types";
 
 import { useRecentTags } from "~/features/tasks/hooks/use-recent-tags";
 

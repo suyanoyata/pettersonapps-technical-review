@@ -40,7 +40,7 @@ export const TaskItemComponent = ({ task }: ITaskItemComponentProps) => {
         )}
       >
         <View>
-          {task.untilDate && (
+          {task.untilDate && task.status !== "Completed" && (
             <Text className="text-foreground/50 text-xs">
               {moment(task.untilDate).fromNow()}
             </Text>

@@ -7,9 +7,9 @@ import { Text, View } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 import { ICON_SIZE } from "~/features/_shared/constants";
 
-import { CreateTagsDialogTrigger } from "~/features/task-create/components/create-task-tags/create-tags-dialog-trigger";
+import { CreateTagsDialogTrigger } from "~/features/task-form-view/components/create-task-tags/create-tags-dialog-trigger";
 
-import type { TCreateTaskPayload } from "~/features/task-create/types";
+import type { TCreateTaskPayload } from "~/features/task-form-view/types";
 
 export const CreateTaskTagsMenu = () => {
   const { setValue } = useFormContext<TCreateTaskPayload>();

@@ -2,7 +2,7 @@ import { TextField } from "heroui-native";
 
 import { Controller, useFormContext } from "react-hook-form";
 
-import type { TCreateTaskPayload } from "~/features/task-create/types";
+import type { TCreateTaskPayload } from "~/features/task-form-view/types";
 
 interface ICreateTaskFormFieldProps {
   name: keyof TCreateTaskPayload;

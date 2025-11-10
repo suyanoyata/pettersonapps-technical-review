@@ -12,7 +12,7 @@ import { useState } from "react";
 import type { UseFormReturn } from "react-hook-form";
 
 import { Text, View } from "react-native";
-import type { TCreateTaskPayload } from "~/features/task-create/types";
+import type { TCreateTaskPayload } from "~/features/task-form-view/types";
 import { useRecentTags } from "~/features/tasks/hooks/use-recent-tags";
 
 const RecentTagsComponent = ({

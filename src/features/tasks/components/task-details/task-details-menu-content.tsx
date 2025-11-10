@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { useSelect, useThemeColor } from "heroui-native";
+import { useThemeColor } from "heroui-native";
 import { Pencil, Trash2 } from "lucide-react-native";
 
 import React from "react";
@@ -14,14 +14,13 @@ export const TaskDetailsMenuContent = () => {
   const destructive = useThemeColor("danger-soft-foreground");
   const foreground = useThemeColor("foreground");
 
-  const { onOpenChange } = useSelect();
-
   const { currentTaskId } = useTaskStore();
 
   const { mutate } = useDeleteTask({
     onSuccess: (_data, _vars, _onMutate, ctx) => {
       ctx.client.invalidateQueries({
-        queryKey: ["tasks"]
+        queryKey: ["tasks", "list"],
+        exact: false
       });
 
       router.back();
@@ -32,12 +31,16 @@ export const TaskDetailsMenuContent = () => {
     <React.Fragment>
       <DropdownMenuItem
         label="Edit details"
+        closeOnPress
+        onPress={() => {
+          router.push("/(modal)/edit-task-view");
+        }}
         icon={<Pencil color={foreground} size={ICON_SIZE} />}
       />
       <DropdownMenuItem
+        closeOnPress
         onPress={() => {
           mutate(currentTaskId);
-          onOpenChange(false);
         }}
         icon={<Trash2 color={destructive} size={ICON_SIZE} />}
         label="Delete"

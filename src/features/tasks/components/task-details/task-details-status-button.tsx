@@ -18,7 +18,12 @@ export const TaskDetailsStatusButton = () => {
   const { mutate } = useChangeTaskStatus({
     onSuccess: (_data, _vars, _res, ctx) => {
       ctx.client.invalidateQueries({
-        queryKey: ["tasks"]
+        queryKey: ["tasks", "list"],
+        exact: false
+      });
+
+      ctx.client.invalidateQueries({
+        queryKey: ["tasks", "get", "task", currentTaskId]
       });
 
       router.back();
