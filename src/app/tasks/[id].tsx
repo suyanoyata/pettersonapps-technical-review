@@ -1,6 +1,6 @@
 import { LinearGradient } from "expo-linear-gradient";
 
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 
 import { Chip, ScrollShadow } from "heroui-native";
 
@@ -19,7 +19,7 @@ import { useTaskStore } from "~/features/tasks/lib/use-task-store";
 export default function TaskByIdView() {
   const { id } = useLocalSearchParams<{ id: string }>();
 
-  const { setCurrentTaskId } = useTaskStore();
+  const { setCurrentTaskId, addFilterTag, taskFilters } = useTaskStore();
 
   useEffect(() => {
     setCurrentTaskId(id);
@@ -66,7 +66,17 @@ export default function TaskByIdView() {
       </Text>
       <View className="flex-row gap-1 mt-2">
         {data.tags.map((tag) => (
-          <Chip variant="soft" key={tag}>
+          <Chip
+            onPress={() => {
+              if (!taskFilters.tags.includes(tag)) {
+                addFilterTag(tag);
+              }
+
+              router.back();
+            }}
+            variant="soft"
+            key={tag}
+          >
             {tag}
           </Chip>
         ))}

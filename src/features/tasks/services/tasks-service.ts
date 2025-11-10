@@ -5,6 +5,9 @@ import {
   doc,
   getDoc,
   getDocs,
+  orderBy,
+  type QueryFieldFilterConstraint,
+  type QueryOrderByConstraint,
   query,
   setDoc,
   Timestamp,
@@ -29,11 +32,13 @@ class TasksService {
     return await addDoc(collection(firestore, "tasks"), {
       ...data,
       status: "Uncompleted",
-      untilDate: data.untilDate && Timestamp.fromDate(data.untilDate)
+      untilDate: data.untilDate && Timestamp.fromDate(data.untilDate),
+      createdAt: Timestamp.fromDate(new Date())
     });
   }
   public async list(filters?: TaskFilters) {
-    const constraints = [];
+    const constraints: (QueryOrderByConstraint | QueryFieldFilterConstraint)[] =
+      [orderBy("createdAt", "desc")];
 
     if (filters?.status) {
       constraints.push(where("status", "==", filters.status));
@@ -44,6 +49,7 @@ class TasksService {
     }
 
     const q = query(collection(firestore, "tasks"), ...constraints);
+
     const snapshot = await getDocs(q);
 
     const _data: Record<string, unknown>[] = snapshot.docs.map((doc) => ({
@@ -51,16 +57,23 @@ class TasksService {
       ...doc.data()
     }));
 
-    // if (filters?.searchQuery?.trim()) {
-    //   const term = filters.searchQuery.toLowerCase();
-    //   data = data.filter(
-    //     (task) =>
-    //       String(task.title).toLowerCase().includes(term) ||
-    //       String(task.description).toLowerCase().includes(term)
-    //   );
-    // }
+    let data = z.array(taskModel).parse(_data);
 
-    const data = z.array(taskModel).parse(_data);
+    if (filters?.query?.trim()) {
+      const term = filters.query.toLowerCase();
+
+      data = data.filter(
+        (task) =>
+          String(task.title).toLowerCase().includes(term) ||
+          String(task.description).toLowerCase().includes(term)
+      );
+    }
+
+    if (filters?.tags?.length) {
+      data = data.filter((task) =>
+        filters.tags.every((tag) => task.tags.includes(tag))
+      );
+    }
 
     return data.sort((a, b) => {
       if (a.status === "Completed") return 1;

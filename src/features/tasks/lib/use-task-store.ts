@@ -13,6 +13,7 @@ type TaskStore = {
   addFilterTag: (tag: string) => void;
   removeFilterTag: (tag: string) => void;
   removeAllFilterTags: () => void;
+  setSearchQuery: (str: string) => void;
 };
 
 export const useTaskStore = create<TaskStore>((set) => ({
@@ -22,7 +23,8 @@ export const useTaskStore = create<TaskStore>((set) => ({
   },
   taskFilters: {
     status: null,
-    tags: []
+    tags: [],
+    query: ""
   },
   removeFilterTag: (tag) => {
     set(
@@ -50,6 +52,13 @@ export const useTaskStore = create<TaskStore>((set) => ({
     set(
       produce((state: TaskStore) => {
         state.taskFilters.status = status;
+      })
+    );
+  },
+  setSearchQuery: (str) => {
+    set(
+      produce((state: TaskStore) => {
+        state.taskFilters.query = str;
       })
     );
   }

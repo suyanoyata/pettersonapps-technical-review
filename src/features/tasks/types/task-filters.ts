@@ -6,4 +6,5 @@ export type TaskStatusEnum = z.infer<typeof taskStatusEnum>;
 export type TaskFilters = {
   status: TaskStatusEnum;
   tags: string[];
+  query: string;
 };
