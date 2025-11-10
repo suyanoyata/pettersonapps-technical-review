@@ -18,7 +18,7 @@ import { z } from "zod";
 
 import { firestore } from "~/features/_shared/lib/firebase";
 
-import type { TCreateTaskPayload } from "~/features/task-create/types";
+import type { TCreateTaskPayload } from "~/features/task-form-view/types";
 import { taskModel } from "~/features/tasks/models/task-model";
 
 import type { Task } from "~/features/tasks/types";
@@ -34,6 +34,11 @@ class TasksService {
       status: "Uncompleted",
       untilDate: data.untilDate && Timestamp.fromDate(data.untilDate),
       createdAt: Timestamp.fromDate(new Date())
+    });
+  }
+  public async edit(id: Task["id"], data: TCreateTaskPayload) {
+    return await setDoc(doc(firestore, "tasks", id), data, {
+      merge: true
     });
   }
   public async list(filters?: TaskFilters) {
