@@ -4,10 +4,8 @@
 	"main": "expo-router/entry",
 	"scripts": {
 		"start": "expo start -c",
-		"reset-project": "node ./scripts/reset-project.js",
 		"android": "expo start --android -c",
 		"ios": "expo start --ios -c",
-		"web": "expo start --web -c",
 		"lint": "expo lint"
 	},
 	"dependencies": {
