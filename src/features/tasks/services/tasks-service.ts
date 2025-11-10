@@ -1,3 +1,4 @@
+import { onAuthStateChanged } from "@firebase/auth";
 import {
   addDoc,
   collection,
@@ -16,7 +17,7 @@ import {
 
 import { z } from "zod";
 
-import { firestore } from "~/features/_shared/lib/firebase";
+import { auth, firestore } from "~/features/_shared/lib/firebase";
 
 import type { TCreateTaskPayload } from "~/features/task-form-view/types";
 import { taskModel } from "~/features/tasks/models/task-model";
@@ -28,18 +29,33 @@ import { TaskNotFoundError } from "~/features/tasks/types/errors";
 import type { TaskFilters } from "~/features/tasks/types/task-filters";
 
 class TasksService {
-  public async create(data: TCreateTaskPayload) {
-    return await addDoc(collection(firestore, "tasks"), {
-      ...data,
-      status: "Uncompleted",
-      untilDate: data.untilDate && Timestamp.fromDate(data.untilDate),
-      createdAt: Timestamp.fromDate(new Date())
+  private currentUserId: string | null = null;
+
+  constructor() {
+    onAuthStateChanged(auth, (user) => {
+      this.currentUserId = user?.uid ?? null;
     });
   }
+
+  public async create(data: TCreateTaskPayload) {
+    return await addDoc(
+      collection(firestore, `/users/${this.currentUserId}/tasks`),
+      {
+        ...data,
+        status: "Uncompleted",
+        untilDate: data.untilDate && Timestamp.fromDate(data.untilDate),
+        createdAt: Timestamp.fromDate(new Date())
+      }
+    );
+  }
   public async edit(id: Task["id"], data: TCreateTaskPayload) {
-    return await setDoc(doc(firestore, "tasks", id), data, {
-      merge: true
-    });
+    return await setDoc(
+      doc(firestore, `users/${this.currentUserId}/tasks`, id),
+      data,
+      {
+        merge: true
+      }
+    );
   }
   public async list(filters?: TaskFilters) {
     const constraints: (QueryOrderByConstraint | QueryFieldFilterConstraint)[] =
@@ -53,7 +69,10 @@ class TasksService {
       constraints.push(where("tags", "array-contains-any", filters.tags));
     }
 
-    const q = query(collection(firestore, "tasks"), ...constraints);
+    const q = query(
+      collection(firestore, `users/${this.currentUserId}/tasks`),
+      ...constraints
+    );
 
     const snapshot = await getDocs(q);
 
@@ -88,7 +107,9 @@ class TasksService {
     });
   }
   public async getById(id: Task["id"]) {
-    const snapshot = await getDoc(doc(firestore, "tasks", id));
+    const snapshot = await getDoc(
+      doc(firestore, `users/${this.currentUserId}/tasks`, id)
+    );
 
     if (!snapshot.exists()) {
       throw new TaskNotFoundError("This task does not exist");
@@ -99,11 +120,13 @@ class TasksService {
     return data;
   }
   public async deleteById(id: Task["id"]) {
-    return await deleteDoc(doc(firestore, "tasks", id));
+    return await deleteDoc(
+      doc(firestore, `users/${this.currentUserId}/tasks`, id)
+    );
   }
   public async changeStatus(id: Task["id"], status: TaskFilters["status"]) {
     await setDoc(
-      doc(firestore, "tasks", id),
+      doc(firestore, `users/${this.currentUserId}/tasks`, id),
       {
         status
       },

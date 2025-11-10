@@ -6,6 +6,7 @@ import { FlatList } from "react-native-gesture-handler";
 import { queries } from "~/features/_shared/api";
 
 import { LoadingIndicator } from "~/features/_shared/components/loading-indicator";
+import { useAuth } from "~/features/auth/hooks/use-auth";
 
 import { TaskItemComponent } from "~/features/tasks/components/task-item-component";
 import { useTaskStore } from "~/features/tasks/lib/use-task-store";
@@ -18,8 +19,12 @@ const renderItem = ({ item }: { item: Task }) => {
 
 export const TaskListView = () => {
   const { taskFilters } = useTaskStore();
+  const { user } = useAuth();
 
-  const { data, isPending } = useQuery(queries.tasks.list(taskFilters));
+  const { data, isPending } = useQuery({
+    ...queries.tasks.list(taskFilters),
+    enabled: !!user?.uid
+  });
 
   if (isPending) {
     return <LoadingIndicator />;
