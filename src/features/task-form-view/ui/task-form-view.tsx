@@ -83,7 +83,7 @@ export const TaskFormView = () => {
             data={{
               name: "title",
               label: "Title",
-              placeholder: "Example: Buy some groceries"
+              placeholder: "What do you need to do?"
             }}
             options={{
               required: true
@@ -93,13 +93,12 @@ export const TaskFormView = () => {
             data={{
               name: "description",
               label: "Description",
-              placeholder: "Example: Tomatoes 1kg"
+              placeholder: "Add details, notes, or a checklist..."
             }}
             options={{
               textArea: true
             }}
           />
-
           <CreateTaskSelectDate />
           <CreateTaskTagsMenu />
           <Button
@@ -107,7 +106,10 @@ export const TaskFormView = () => {
             onPress={handleSubmit((data) => onSubmitTaskHandler(data))}
             className="mt-auto"
           >
-            {currentTaskId ? "Edit task" : "Create task"}
+            {(isPending || isSuccess) && <LoadingIndicator mini />}
+            <Button.Label>
+              {currentTaskId ? "Edit task" : "Create task"}
+            </Button.Label>
           </Button>
         </View>
       </TouchableWithoutFeedback>

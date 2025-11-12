@@ -35,6 +35,9 @@ const CreateTaskSelectDateContent = ({
         onChange={(date) => {
           setLocalDate(new Date(date.nativeEvent.timestamp));
         }}
+        style={{
+          marginHorizontal: "auto"
+        }}
         display="spinner"
         mode="datetime"
         value={localDate}
