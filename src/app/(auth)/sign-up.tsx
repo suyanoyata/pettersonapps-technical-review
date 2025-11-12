@@ -56,6 +56,7 @@ export default function SignUp() {
               placeholder: "example@acme.com"
             }}
             options={{
+              inputMode: "email",
               required: true
             }}
           />

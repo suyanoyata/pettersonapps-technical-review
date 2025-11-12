@@ -8,7 +8,7 @@ import {
   type Path,
   useFormContext
 } from "react-hook-form";
-import { Pressable } from "react-native";
+import { type InputModeOptions, Pressable } from "react-native";
 import { ICON_SIZE } from "~/features/_shared/constants";
 
 interface IFormFieldProps<T> {
@@ -22,6 +22,7 @@ interface IFormFieldOptions {
   required?: boolean;
   textArea?: boolean;
   secure?: boolean;
+  inputMode?: InputModeOptions;
 }
 
 export const FormField = <T extends FieldValues>({
@@ -47,6 +48,7 @@ export const FormField = <T extends FieldValues>({
         <TextField isRequired={options?.required} isInvalid={!!error}>
           <TextField.Label>{data.label}</TextField.Label>
           <TextField.Input
+            inputMode={options?.inputMode}
             multiline={options?.textArea}
             placeholder={data.placeholder}
             value={value as string}
