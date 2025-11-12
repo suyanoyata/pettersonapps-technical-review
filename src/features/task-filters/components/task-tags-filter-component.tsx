@@ -37,7 +37,7 @@ export const TaskTagsFilterComponent = () => {
           </Button.Label>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent>
+      <DropdownMenuContent scrollable>
         {tags.map((tag) => (
           <DropdownMenuItem
             icon={

@@ -1,4 +1,5 @@
 import { Button, Select, useSelect } from "heroui-native";
+import { ScrollView } from "react-native-gesture-handler";
 import { twMerge } from "tailwind-merge";
 
 const DropdownMenu = ({ children }: { children: React.ReactNode }) => {
@@ -12,22 +13,30 @@ const DropdownMenuTrigger = ({ children }: { children: React.ReactNode }) => {
 const DropdownMenuContent = ({
   children,
   align = "end",
-  placement = "bottom"
+  placement = "bottom",
+  scrollable
 }: {
   children?: React.ReactNode;
   align?: "start" | "center" | "end";
   placement?: "top" | "bottom" | "left" | "right";
+  scrollable?: boolean;
 }) => {
   return (
     <Select.Portal>
       <Select.Overlay />
       <Select.Content
-        className="p-0.5 w-52 rounded-2xl light:border-foreground/5"
+        className="p-0.5 w-52 max-h-[326px] overflow-hidden rounded-2xl light:border-foreground/5"
         presentation="popover"
         placement={placement}
         align={align}
       >
-        {children}
+        {scrollable ? (
+          <ScrollView showsVerticalScrollIndicator={false}>
+            {children}
+          </ScrollView>
+        ) : (
+          children
+        )}
       </Select.Content>
     </Select.Portal>
   );
@@ -65,7 +74,7 @@ const DropdownMenuItem = ({
       variant="ghost"
     >
       {icon}
-      <Button.Label className={twMerge(titleClassName, "ml-1")}>
+      <Button.Label className={twMerge("ml-1 line-clamp-1", titleClassName)}>
         {label}
       </Button.Label>
     </Button>
