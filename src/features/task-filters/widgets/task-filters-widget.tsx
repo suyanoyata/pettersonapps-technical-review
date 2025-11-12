@@ -1,10 +1,10 @@
-// TODO: debounce setSearchQuery func
-
 import { TextField, useThemeColor } from "heroui-native";
 import { Search } from "lucide-react-native";
+import { useEffect, useState } from "react";
 import { View } from "react-native";
 
 import { ICON_SIZE } from "~/features/_shared/constants";
+import { useDebounce } from "~/features/_shared/hooks/use-debounce";
 
 import { TaskStatusFilterComponent } from "~/features/task-filters/components/task-status-filter-component";
 import { TaskTagsFilterComponent } from "~/features/task-filters/components/task-tags-filter-component";
@@ -13,14 +13,22 @@ import { useTaskStore } from "~/features/tasks/lib/use-task-store";
 export const TaskFiltersWidget = () => {
   const iconColor = useThemeColor("field-placeholder");
 
-  const { setSearchQuery, taskFilters } = useTaskStore();
+  const { setSearchQuery } = useTaskStore();
+
+  const [search, setSearch] = useState("");
+
+  const debouncedSearch = useDebounce(search);
+
+  useEffect(() => {
+    setSearchQuery(debouncedSearch);
+  }, [debouncedSearch, setSearchQuery]);
 
   return (
     <View>
       <TextField className="mx-2 mt-2">
         <TextField.Input
-          value={taskFilters.query}
-          onChangeText={setSearchQuery}
+          value={search}
+          onChangeText={setSearch}
           placeholder="Search..."
           className="h-11"
         >
