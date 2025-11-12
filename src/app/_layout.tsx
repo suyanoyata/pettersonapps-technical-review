@@ -8,10 +8,10 @@ import {
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-import { Stack } from "expo-router";
+import { SplashScreen, Stack } from "expo-router";
 
 import { HeroUINativeProvider, useThemeColor } from "heroui-native";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useColorScheme } from "react-native";
 
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -20,12 +20,14 @@ import {
   configureReanimatedLogger,
   ReanimatedLogLevel
 } from "react-native-reanimated";
-
+import { useAuth } from "~/features/auth/hooks/use-auth";
 import { TaskDetailsMenu } from "~/features/tasks/components/task-details/task-details-menu";
 
 configureReanimatedLogger({
   level: ReanimatedLogLevel.error
 });
+
+SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const theme = useColorScheme();
@@ -44,6 +46,17 @@ export default function RootLayout() {
 
   const foreground = useThemeColor("foreground");
 
+  const { user, isLoading } = useAuth();
+
+  useEffect(() => {
+    if (!isLoading) {
+      setTimeout(() => {
+        SplashScreen.hideAsync();
+        // wait for fade animation to finish in background
+      }, 500);
+    }
+  }, [isLoading]);
+
   return (
     <GestureHandlerRootView className="flex-1">
       <ThemeProvider value={theme === "light" ? DefaultTheme : DarkTheme}>
@@ -58,19 +71,32 @@ export default function RootLayout() {
                   headerTintColor: foreground
                 }}
               >
-                <Stack.Screen options={{ title: "Home" }} name="(tabs)" />
-                <Stack.Screen
-                  options={{ presentation: "modal" }}
-                  name="(modal)"
-                />
-                <Stack.Screen
-                  name="tasks/[id]"
-                  options={{
-                    headerShown: true,
-                    title: "Task",
-                    headerRight: TaskDetailsMenu
-                  }}
-                />
+                <Stack.Protected guard={!!user?.uid}>
+                  <Stack.Screen
+                    options={{ title: "Home", animation: "fade" }}
+                    name="(tabs)"
+                  />
+                  <Stack.Screen
+                    options={{ presentation: "modal" }}
+                    name="(modal)"
+                  />
+                  <Stack.Screen
+                    name="tasks/[id]"
+                    options={{
+                      headerShown: true,
+                      title: "Task",
+                      headerRight: TaskDetailsMenu
+                    }}
+                  />
+                </Stack.Protected>
+                <Stack.Protected guard={!user?.uid}>
+                  <Stack.Screen
+                    options={{
+                      animation: "fade"
+                    }}
+                    name="(auth)"
+                  />
+                </Stack.Protected>
               </Stack>
             </HeroUINativeProvider>
           </QueryClientProvider>

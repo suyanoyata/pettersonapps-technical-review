@@ -9,9 +9,8 @@ import { FormProvider, useForm } from "react-hook-form";
 
 import { Keyboard, TouchableWithoutFeedback, View } from "react-native";
 import { queries } from "~/features/_shared/api";
+import { FormField } from "~/features/_shared/components/form-field";
 import { LoadingIndicator } from "~/features/_shared/components/loading-indicator";
-
-import { CreateTaskFormField } from "~/features/task-form-view/components/create-task-form-field";
 import { CreateTaskSelectDate } from "~/features/task-form-view/components/create-task-select-date";
 import { CreateTaskTagsMenu } from "~/features/task-form-view/components/create-task-tags";
 
@@ -80,7 +79,7 @@ export const TaskFormView = () => {
     <FormProvider {...form}>
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <View className="p-2 gap-2 flex-1 pb-safe-offset-6">
-          <CreateTaskFormField
+          <FormField<TCreateTaskPayload>
             data={{
               name: "title",
               label: "Title",
@@ -90,7 +89,7 @@ export const TaskFormView = () => {
               required: true
             }}
           />
-          <CreateTaskFormField
+          <FormField<TCreateTaskPayload>
             data={{
               name: "description",
               label: "Description",

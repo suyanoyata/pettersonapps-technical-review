@@ -7,3 +7,14 @@ export class TaskNotFoundError extends Error {
     this.name = "TaskNotFoundError";
   }
 }
+
+export class FormError extends Error {
+  constructor(
+    public path: string,
+    message: string
+  ) {
+    super(message);
+
+    this.name = "FormError";
+  }
+}
