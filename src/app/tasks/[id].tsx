@@ -67,7 +67,7 @@ export default function TaskByIdView() {
       <Text className="text-foreground text-3xl font-extrabold">
         {data.title}
       </Text>
-      {data.untilDate && (
+      {data.status === "Uncompleted" && data.untilDate && (
         <Text className="text-foreground/50 font-medium mt-1">
           Task due: {localizedDate}
         </Text>
