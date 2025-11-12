@@ -43,6 +43,19 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "a96640dd-32a8-45c1-afda-99be4c16eb84"
+      }
+    },
+    "owner": "teikukuheia",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/a96640dd-32a8-45c1-afda-99be4c16eb84"
     }
   }
 }

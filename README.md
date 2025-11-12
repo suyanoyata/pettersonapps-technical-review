@@ -10,6 +10,7 @@ A React Native task management application built with Expo and Firebase.
 - [Running the Application](#running-the-application)
 - [Firebase Configuration](#firebase-configuration)
 - [Development](#development)
+- [Architecture](#architecture)
 - [Troubleshooting](#troubleshooting)
 
 ## Overview
@@ -17,6 +18,14 @@ This project is a technical review application for PettersonApps with the follow
 - Task management with filtering
 - CRUD operations using Firebase
 - Cross-platform support (iOS, Android)
+
+### How to Access
+Use your device's camera:
+<div align="center">
+  <img width="50%" src="./expo-qr.png" alt="Expo Go QR Code" />
+</div>
+
+Or click the link: [Open the demo app](exp://u.expo.dev/a96640dd-32a8-45c1-afda-99be4c16eb84/group/21f2a912-c7e1-436f-a4d1-6a69898b3376)
 
 ## Prerequisites
 
@@ -92,6 +101,45 @@ bun ios
 ```bash
 bun android
 ```
+
+## Architecture
+
+### Project Structure
+
+This project follows a **feature-sliced-design** architecture
+
+### State Management
+
+The application uses **two state managers**:
+
+#### 1. **TanStack React Query**
+- Manages Firestore data fetching, caching, and synchronization
+- Used in `api/` folders for data queries and mutations
+- Handles automatic cache invalidation and background refetching
+
+#### 2. **Zustand**
+- Manages local state that doesn't come from the server
+- Used for task status/tags, search query filtering across components
+
+### Firestore Integration
+
+#### Data Layer Architecture:
+- **Firebase Configuration** (`_shared/lib/firebase.ts`): Centralized initialization with environment variables
+- **Services Layer** (`tasks/services/tasks-service.ts`): Direct Firestore operations
+  - Handles queries with filtering constraints (status, tags, search)
+  - CRUD operations (Create, Read, Update, Delete)
+- **API Layer** (`tasks/api/`): React Query wrappers around services
+
+#### Authentication:
+- Firebase Auth with auth services at `auth/services/auth-service.ts`
+- Credentials stored in AsyncStorage
+- Custom hook `useAuth()` provides authentication state
+
+### Data Models & Validation
+
+- **Zod** schemas define data structures and validation rules
+- Task models in `tasks/models/task-model.ts` ensure type safety
+- Custom error types in `_shared/types/errors.ts` for better error handling
 
 ## Development
 
