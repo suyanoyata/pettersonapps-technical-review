@@ -10,12 +10,10 @@ import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 import { FormField } from "~/features/_shared/components/form-field";
 import { LoadingIndicator } from "~/features/_shared/components/loading-indicator";
 
-import { authService } from "~/features/auth/lib";
-
+import type { FormError } from "~/features/_shared/types/errors";
 import { signInModel } from "~/features/auth/models";
+import { authService } from "~/features/auth/services/auth-service";
 import type { SignInPayload } from "~/features/auth/types";
-
-import type { FormError } from "~/features/tasks/types/errors";
 
 export default function SignIn() {
   const form = useForm<SignInPayload>({

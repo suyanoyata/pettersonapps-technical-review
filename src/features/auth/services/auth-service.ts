@@ -5,8 +5,8 @@ import {
 import type { FirebaseError } from "firebase/app";
 import { auth } from "~/features/_shared/lib/firebase";
 
+import { FormError } from "~/features/_shared/types/errors";
 import type { SignInPayload, SignUpPayload } from "~/features/auth/types";
-import { FormError } from "~/features/tasks/types/errors";
 
 class AuthService {
   public async signIn(payload: SignInPayload) {
