@@ -3,6 +3,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { router, useLocalSearchParams } from "expo-router";
 
 import { Chip, ScrollShadow } from "heroui-native";
+import moment from "moment";
 
 import { useEffect } from "react";
 
@@ -59,11 +60,18 @@ export default function TaskByIdView() {
     );
   }
 
+  const localizedDate = `${moment(data.untilDate).format("L LTS")} (${moment(data.untilDate).fromNow()})`;
+
   return (
     <Animated.View entering={FadeIn} className="p-2 flex-1 bg-background">
       <Text className="text-foreground text-3xl font-extrabold">
         {data.title}
       </Text>
+      {data.untilDate && (
+        <Text className="text-foreground/50 font-medium mt-1">
+          Task due: {localizedDate}
+        </Text>
+      )}
       <View className="flex-row gap-1 mt-2">
         {data.tags.map((tag) => (
           <Chip
