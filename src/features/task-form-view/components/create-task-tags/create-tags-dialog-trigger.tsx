@@ -30,11 +30,7 @@ export const CreateTagsDialogTrigger = () => {
         <Dialog.Overlay className="bg-transparent">
           <BlurView className="absolute top-0 left-0 w-full h-screen" />
         </Dialog.Overlay>
-        <KeyboardAvoidingView
-          behavior="position"
-          enabled={true}
-          keyboardVerticalOffset={80}
-        >
+        <KeyboardAvoidingView behavior="position" keyboardVerticalOffset={80}>
           <CreateTagsDialogContent formContext={form} />
         </KeyboardAvoidingView>
       </Dialog.Portal>

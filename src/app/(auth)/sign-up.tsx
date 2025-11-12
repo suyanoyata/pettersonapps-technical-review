@@ -5,7 +5,7 @@ import { Button, FormField as UIFormField } from "heroui-native";
 
 import { FormProvider, useForm } from "react-hook-form";
 
-import { View } from "react-native";
+import { Keyboard, View } from "react-native";
 import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 import { FormField } from "~/features/_shared/components/form-field";
 import { LoadingIndicator } from "~/features/_shared/components/loading-indicator";
@@ -33,6 +33,7 @@ export default function SignUp() {
   } = useMutation({
     mutationKey: ["auth", "sign-in"],
     mutationFn: (data: SignUpPayload) => authService.signUp(data),
+    onMutate: () => Keyboard.dismiss(),
     onError: (error: FormError) => {
       setError(error.path as keyof SignUpPayload, {
         message: error.message
@@ -42,7 +43,11 @@ export default function SignUp() {
 
   return (
     <FormProvider {...form}>
-      <KeyboardAvoidingView behavior="padding" className="flex-1">
+      <KeyboardAvoidingView
+        behavior="padding"
+        keyboardVerticalOffset={80}
+        className="flex-1"
+      >
         <View className="justify-end flex-1 pb-safe-offset-8 mx-4 gap-2">
           <FormField<SignUpPayload>
             data={{
