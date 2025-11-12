@@ -20,9 +20,13 @@ This project is a technical review application for PettersonApps with the follow
 - Cross-platform support (iOS, Android)
 
 ### How to Access
-Use your device's camera or access using link: [Open the demo app](exp://u.expo.dev/a96640dd-32a8-45c1-afda-99be4c16eb84/group/bccf07bf-e1b4-4995-8d9b-f0f04da543a7)
+Use your device's camera:
 
-<img width="25%" src="./expo-qr.png" alt="Expo Go QR Code" />
+<div align="center">
+   <img width="25%" src="./expo-qr.png" alt="Expo Go QR Code" />
+</div>
+
+Or access using link: [Open the demo](exp+://expo-development-client/?url=https://u.expo.dev/a96640dd-32a8-45c1-afda-99be4c16eb84/group/bccf07bf-e1b4-4995-8d9b-f0f04da543a7)
 
 ## Prerequisites
 
