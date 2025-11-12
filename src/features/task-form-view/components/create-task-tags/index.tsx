@@ -32,7 +32,11 @@ export const CreateTaskTagsMenu = () => {
   return (
     <View>
       <Text className="text-foreground mb-1 text-base font-medium">Tags</Text>
-      <ScrollView contentContainerClassName="gap-1" horizontal>
+      <ScrollView
+        contentContainerClassName="gap-1"
+        horizontal
+        showsHorizontalScrollIndicator={false}
+      >
         <CreateTagsDialogTrigger />
         {tags.map((tag) => (
           <Chip key={tag} variant="secondary" onPress={() => removeItem(tag)}>

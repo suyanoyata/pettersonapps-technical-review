@@ -72,7 +72,7 @@ export default function TaskByIdView() {
           Task due: {localizedDate}
         </Text>
       )}
-      <View className="flex-row gap-1 mt-2">
+      <View className="flex-row gap-1 mt-2 flex-wrap">
         {data.tags.map((tag) => (
           <Chip
             onPress={() => {

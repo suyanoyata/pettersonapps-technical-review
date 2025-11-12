@@ -1,7 +1,9 @@
+import { LinearGradient } from "expo-linear-gradient";
 import {
   Button,
   Chip,
   Dialog,
+  ScrollShadow,
   TextField,
   useDialog,
   useThemeColor
@@ -12,6 +14,8 @@ import { useState } from "react";
 import type { UseFormReturn } from "react-hook-form";
 
 import { Text, View } from "react-native";
+import { ScrollView } from "react-native-gesture-handler";
+import { MAX_TAG_LENGTH } from "~/features/_shared/constants";
 import type { TCreateTaskPayload } from "~/features/task-form-view/types";
 import { useRecentTags } from "~/features/tasks/hooks/use-recent-tags";
 
@@ -24,6 +28,8 @@ const RecentTagsComponent = ({
   addTag: (val: string) => void;
   onOpenChange: (val: boolean) => void;
 }) => {
+  const bg = useThemeColor("surface");
+
   if (recentTags.length === 0) return null;
 
   return (
@@ -31,21 +37,27 @@ const RecentTagsComponent = ({
       <Text className="text-foreground font-medium">
         Or you can use one of the recently used
       </Text>
-      <View className="flex-row gap-1">
-        {recentTags.map((tag) => (
-          <Chip
-            layout={null}
-            key={tag}
-            variant="soft"
-            onPress={() => {
-              addTag(tag);
-              onOpenChange(false);
-            }}
-          >
-            {tag}
-          </Chip>
-        ))}
-      </View>
+      <ScrollShadow color={bg} LinearGradientComponent={LinearGradient}>
+        <ScrollView
+          contentContainerClassName="flex-row gap-1"
+          horizontal
+          showsHorizontalScrollIndicator={false}
+        >
+          {recentTags.map((tag) => (
+            <Chip
+              layout={null}
+              key={tag}
+              variant="soft"
+              onPress={() => {
+                addTag(tag);
+                onOpenChange(false);
+              }}
+            >
+              {tag}
+            </Chip>
+          ))}
+        </ScrollView>
+      </ScrollShadow>
     </View>
   );
 };
@@ -78,6 +90,7 @@ export const CreateTagsDialogContent = ({
   };
 
   const customTextValueIsTaken = tags.includes(tag);
+  const tagNameIsExceeding = tag.length > MAX_TAG_LENGTH;
 
   return (
     <Dialog.Content className="pt-4 gap-2 dark:bg-background-tertiary">
@@ -85,8 +98,9 @@ export const CreateTagsDialogContent = ({
       <Dialog.Title className="absolute top-3 left-6 font-bold">
         Type the tag name
       </Dialog.Title>
-      <TextField isInvalid={customTextValueIsTaken}>
+      <TextField isInvalid={customTextValueIsTaken || tagNameIsExceeding}>
         <TextField.Input
+          autoFocus
           value={tag}
           onChangeText={setTag}
           placeholder="Example: Important, Home"
@@ -97,13 +111,14 @@ export const CreateTagsDialogContent = ({
           selectionColor={themeColorMuted}
         />
         <TextField.ErrorMessage>
-          You&apos;ve already added this tag.
+          {customTextValueIsTaken && "You've already added this tag."}
+          {tagNameIsExceeding && "This tag is too long"}
         </TextField.ErrorMessage>
       </TextField>
       <Dialog.Close asChild>
         <Button
           skipLayoutAnimation
-          isDisabled={customTextValueIsTaken || !tag}
+          isDisabled={customTextValueIsTaken || !tag || tagNameIsExceeding}
           onPress={() => {
             setTag("");
             addTag(tag);

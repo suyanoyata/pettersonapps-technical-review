@@ -54,7 +54,7 @@ export const TaskItemComponent = ({ task }: ITaskItemComponentProps) => {
             {task.title}
           </Card.Title>
           {task.tags.length !== 0 && (
-            <View className="flex-row mt-2 gap-1">
+            <View className="flex-row mt-2 gap-1 flex-wrap">
               {task.tags.map((tag) => (
                 <Chip key={tag} variant="secondary" size="sm">
                   <Chip.Label>{tag}</Chip.Label>
